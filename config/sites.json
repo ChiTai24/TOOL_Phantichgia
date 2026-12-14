@@ -1,0 +1,33 @@
+{
+  "_ghi_chu": "segment: nong-nghiep | canh-quan | ca-hai. adapter: auto (tự nhận Woo, nếu không thì đọc sitemap + trang SP) | woo | generic. productUrlPattern: regex lọc URL sản phẩm khi dùng generic. enabled=false để tạm tắt.",
+  "own": [
+    { "id": "vietannong.vn", "name": "Việt An Nông", "url": "https://vietannong.vn", "segment": "nong-nghiep", "adapter": "csv", "file": "data/vietannong-products.csv", "enabled": true },
+    { "id": "igreendecor.vn", "name": "IGreen Decor", "url": "https://igreendecor.vn", "segment": "canh-quan", "adapter": "generic", "productUrlPattern": "/products/", "enabled": true },
+    { "id": "i-green.com.vn", "name": "I-Green", "url": "https://i-green.com.vn", "segment": "canh-quan", "adapter": "auto", "enabled": false }
+  ],
+  "competitors": [
+    { "id": "nhabeagri.com", "name": "Nhà Bè Agri", "url": "https://nhabeagri.com", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "thegioilamvuon.com", "name": "Thế Giới Làm Vườn", "url": "https://thegioilamvuon.com", "segment": "ca-hai", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "tuoinhogiot.net", "name": "Tưới nhỏ giọt .net", "url": "https://tuoinhogiot.net", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "hethongtuoinhogiot.vn", "name": "Tưới Biển Vàng", "url": "https://hethongtuoinhogiot.vn", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "diennuocthuyphuong.com", "name": "Bắc Thảo Thủy Phượng", "url": "https://diennuocthuyphuong.com", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "generic", "productUrlPattern": "\\.html$", "enabled": true },
+    { "id": "vnplant.vn", "name": "VNPlant", "url": "https://vnplant.vn", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "generic", "productUrlPattern": "\\.html$", "enabled": true },
+    { "id": "bectuoiphukien.vn", "name": "Toàn Phát Agri", "url": "https://bectuoiphukien.vn", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "auto", "enabled": false },
+    { "id": "tuoinongnghiep.net", "name": "Tưới nông nghiệp .net", "url": "https://tuoinongnghiep.net", "segment": "ca-hai", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "tuoithongminhmb.com", "name": "Giải Pháp Tưới Thông Minh", "url": "https://tuoithongminhmb.com", "segment": "nong-nghiep", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "congnghetuoi.com", "name": "Minh Dương", "url": "https://congnghetuoi.com", "segment": "ca-hai", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "voiphun.com", "name": "Tưới Được Mùa", "url": "https://voiphun.com", "segment": "ca-hai", "group": "Ưu tiên", "adapter": "generic", "enabled": true },
+    { "id": "noithatvuon.com.vn", "name": "Nội Thất Vườn", "url": "https://noithatvuon.com.vn", "segment": "canh-quan", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "makagarden.vn", "name": "Maka Garden", "url": "https://makagarden.vn", "segment": "canh-quan", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "hethongtuoidn.com", "name": "Hệ thống tưới Đà Nẵng", "url": "https://hethongtuoidn.com", "segment": "canh-quan", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "lapdathethongtuoitudong.com", "name": "Lắp đặt tưới tự động", "url": "https://lapdathethongtuoitudong.com", "segment": "canh-quan", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "bancongxanh.com", "name": "Ban Công Xanh", "url": "https://bancongxanh.com", "segment": "canh-quan", "group": "Ưu tiên", "adapter": "auto", "enabled": true },
+    { "id": "xuannong.vn", "name": "Xuân Nông", "url": "https://xuannong.vn", "segment": "nong-nghiep", "group": "Theo dõi", "adapter": "generic", "productUrlPattern": "\\.html$", "enabled": false },
+    { "id": "thegioinhanong.vn", "name": "Thế Giới Nhà Nông", "url": "https://thegioinhanong.vn", "segment": "nong-nghiep", "group": "Theo dõi", "adapter": "generic", "productUrlPattern": "/products/", "enabled": true },
+    { "id": "hethongtuoitudong.com", "name": "Hệ thống tưới tự động .com", "url": "https://hethongtuoitudong.com", "segment": "nong-nghiep", "group": "Theo dõi", "adapter": "auto", "enabled": true },
+    { "id": "longduonggtec.com", "name": "Long Dương GTEC", "url": "https://longduonggtec.com", "segment": "ca-hai", "group": "Theo dõi", "adapter": "auto", "enabled": false },
+    { "id": "tuoicay.com", "name": "Tưới cây OMEGA", "url": "https://tuoicay.com", "segment": "canh-quan", "group": "Theo dõi", "adapter": "auto", "enabled": false },
+    { "id": "thietbituoithongminh.com", "name": "Thiết Bị Tưới Thông Minh", "url": "https://thietbituoithongminh.com", "segment": "canh-quan", "group": "Theo dõi", "adapter": "auto", "enabled": true },
+    { "id": "trangtribancong.vn", "name": "Trang Trí Ban Công", "url": "https://trangtribancong.vn", "segment": "canh-quan", "group": "Theo dõi", "adapter": "auto", "enabled": true }
+  ]
+}

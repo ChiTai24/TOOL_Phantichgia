@@ -1,0 +1,27 @@
+{
+  "name": "van-igreen-price-tool",
+  "version": "1.0.0",
+  "description": "Quét giá đối thủ, tự ghép sản phẩm với vietannong.vn / igreendecor.vn, xuất Excel và lưu lên Google Drive",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "rematch": "node src/index.js --reuse",
+    "token": "node scripts/get-refresh-token.js",
+    "selftest": "node scripts/selftest.js",
+    "check": "node scripts/check-sites.js",
+    "web": "node web/server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "googleapis": "^144.0.0",
+    "he": "^1.2.0"
+  }
+}

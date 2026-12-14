@@ -1,0 +1,59 @@
+name: So sánh giá đối thủ
+
+on:
+  workflow_dispatch:          # nút "Run workflow" để bấm tay
+  schedule:
+    - cron: '17 1 * * 1'      # 08:17 sáng thứ Hai giờ Việt Nam (01:17 UTC)
+
+permissions:
+  contents: write             # để commit lại cache ghép SP và giá lần trước
+
+concurrency:
+  group: so-sanh-gia
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Quét giá, ghép SP, xuất Excel, lưu Drive
+        env:
+          MATCH_MODE: strict
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS }}
+        run: node src/index.js
+
+      - name: Lưu file Excel trên GitHub (dự phòng 30 ngày)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: so-sanh-gia
+          path: out/*.xlsx
+          retention-days: 30
+
+      - name: Commit cache ghép SP + giá lần trước
+        if: always()
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/*.json || true
+          git diff --cached --quiet || git commit -m "data: cập nhật cache $(date +%F)"
+          git push || true
