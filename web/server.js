@@ -10,7 +10,7 @@ import { load, save } from '../src/lib/store.js';
 import { mountAuth, requireUser, currentUser } from './auth.js';
 
 const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
 const OUT_DIR = fileURLToPath(new URL('../out/', import.meta.url));
 const PUBLIC_DIR = fileURLToPath(new URL('./public/', import.meta.url));
 
@@ -75,6 +75,8 @@ function startJob(by, reuse = false) {
 }
 
 // ---------------- API ----------------
+app.get('/health', (req, res) => res.json({ ok: true }));
+
 app.get('/api/me', (req, res) => {
   const u = currentUser(req);
   if (!u) return res.status(401).json({ error: 'Chưa đăng nhập' });

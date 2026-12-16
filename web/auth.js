@@ -40,7 +40,7 @@ export function currentUser(req) {
 }
 
 function oauthClient(req) {
-  const base = process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
+  const base = (process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/+$/, '');
   return new google.auth.OAuth2(CLIENT_ID, CLIENT_SECRET, `${base}/auth/callback`);
 }
 
