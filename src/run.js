@@ -69,7 +69,7 @@ export async function runComparison({ onEvent = () => {}, reuse = false } = {}) 
   const cfg = loadConfig();
   const runAt = new Date();
   const today = runAt.toISOString().slice(0, 10);
-  const strictMode = (process.env.MATCH_MODE || 'strict').toLowerCase() !== 'broad';
+  const strictMode = (process.env.MATCH_MODE || 'broad').toLowerCase() === 'strict';
 
   emit({
     type: 'sites',

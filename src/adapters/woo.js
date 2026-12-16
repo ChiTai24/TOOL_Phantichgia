@@ -6,7 +6,7 @@ const API = '/wp-json/wc/store/v1/products';
 
 export async function isWoo(baseUrl) {
   try {
-    const r = await fetchJson(`${baseUrl}${API}?per_page=1`, { retries: 1, timeoutMs: 15000 });
+    const r = await fetchJson(`${baseUrl}${API}?per_page=1`, { retries: 2, timeoutMs: 20000 });
     return r.ok && Array.isArray(r.data);
   } catch {
     return false;
@@ -64,6 +64,8 @@ function mapProduct(p, site) {
     priceFrom,
     inStock: p.is_in_stock !== false,
     categories: (p.categories || []).map((c) => he.decode(String(c.name || ''))),
-    brand: (p.brands || []).map((b) => he.decode(String(b.name || ''))).join(' ')
+    brand: (p.brands || []).map((b) => he.decode(String(b.name || ''))).join(' '),
+    desc: he.decode(String(p.short_description || p.description || '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500),
+    image: p.images?.[0]?.src || ''
   };
 }

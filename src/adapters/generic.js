@@ -19,7 +19,7 @@ const DEFAULT_PRICE_SELECTORS = [
   '.pro-price'
 ];
 
-export async function scrapeGeneric(site, { delayMs = 500, maxProducts = 1500, pageConcurrency = 3, urlFilterPromise = null, onWarn } = {}) {
+export async function scrapeGeneric(site, { delayMs = 500, maxProducts = 1500, pageConcurrency = 3, maxSiteMs = 240000, urlFilterPromise = null, onWarn } = {}) {
   let urls = await discoverProductUrls(site);
   if (urls.length === 0) throw new Error('Không tìm thấy URL sản phẩm trong sitemap');
   if (urlFilterPromise) {
@@ -31,11 +31,14 @@ export async function scrapeGeneric(site, { delayMs = 500, maxProducts = 1500, p
     }
   }
   const out = [];
+  const deadline = Date.now() + maxSiteMs;
+  let timedOut = false;
   // Mở song song vài trang cùng web (mặc định 3), mỗi luồng nghỉ delayMs giữa 2 trang để không làm nặng web
   const limit = createLimiter(Math.max(1, pageConcurrency));
   await Promise.all(urls.slice(0, maxProducts).map((url) => limit(async () => {
+    if (Date.now() > deadline) { timedOut = true; return; }
     try {
-      const html = await fetchText(url, { retries: 1 });
+      const html = await fetchText(url, { timeoutMs: 12000, retries: 0 });
       const p = extractProduct(html, url, site);
       if (p) out.push(p);
     } catch {
@@ -43,6 +46,7 @@ export async function scrapeGeneric(site, { delayMs = 500, maxProducts = 1500, p
     }
     await sleep(delayMs);
   })));
+  if (timedOut) onWarn?.(`${site.id}: hết thời gian 4 phút, đã giữ ${out.length} SP lấy được`);
   return out;
 }
 
@@ -162,7 +166,9 @@ export function extractProduct(html, url, site) {
     priceFrom: false,
     inStock: true,
     categories: $('.breadcrumb a, nav.woocommerce-breadcrumb a, .breadcrumbs a').map((_, a) => he.decode($(a).text()).trim()).get().filter(Boolean).slice(1),
-    brand: he.decode(String(brand || '')).replace(/\s+/g, ' ').trim()
+    brand: he.decode(String(brand || '')).replace(/\s+/g, ' ').trim(),
+    desc: he.decode(String($('.woocommerce-product-details__short-description, .product-short-description, meta[property="og:description"], meta[name="description"]').first().text() || $('meta[property="og:description"], meta[name="description"]').first().attr('content') || '')).replace(/\s+/g, ' ').trim().slice(0, 500),
+    image: $('meta[property="og:image"], meta[name="twitter:image"]').first().attr('content') || ''
   };
 }
 

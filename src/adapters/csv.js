@@ -15,10 +15,13 @@ const COLS = {
   sku: ['SKU', 'Mã sản phẩm'],
   name: ['Name', 'Tên'],
   published: ['Published', 'Đã xuất bản'],
+  inStock: ['In stock?', 'Còn hàng?'],
   sale: ['Sale price', 'Giá khuyến mãi'],
   regular: ['Regular price', 'Giá bán thường', 'Giá thông thường'],
   categories: ['Categories', 'Danh mục'],
   brand: ['Brands', 'Thương hiệu', 'Brand'],
+  image: ['Images', 'Hình ảnh'],
+  desc: ['Short description', 'Thông tin sản phẩm ngắn'],
   parent: ['Parent', 'Cha']
 };
 
@@ -78,6 +81,7 @@ export async function scrapeCsv(site) {
   for (const r of rows) {
     if (isVariation(r)) continue;                                           // chỉ lấy SP cha
     if (idx.published >= 0 && get(r, 'published') !== '1') continue;       // chỉ lấy SP đang đăng (bỏ nháp -1, riêng tư 0)
+    if (idx.inStock >= 0 && get(r, 'inStock') === '0') continue;           // bỏ SP hết hàng / ngừng kinh doanh
     const sale = parsePrice(get(r, 'sale'));
     const regular = parsePrice(get(r, 'regular'));
     let price = sale || regular;
@@ -103,7 +107,9 @@ export async function scrapeCsv(site) {
       priceFrom,
       inStock: true,
       categories: [...new Set(get(r, 'categories').split(/[,>|]/).map((s) => s.trim()).filter(Boolean))],
-      brand: cleanBrand
+      brand: cleanBrand,
+      image: get(r, 'image').split(',')[0].trim(),
+      desc: get(r, 'desc').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500)
     });
   }
   return out;

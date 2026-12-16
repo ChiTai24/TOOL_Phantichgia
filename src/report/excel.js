@@ -82,8 +82,8 @@ function groupByOwn(pairs) {
 // ---------- Tab của từng thương hiệu ----------
 function brandSheet(wb, b, groups, dateStr, outliers) {
   const ws = wb.addWorksheet(b.sheet, { views: [{ state: 'frozen', ySplit: 4 }], properties: { tabColor: { argb: b.color } } });
-  title(ws, `${b.name.toUpperCase()} – SO SÁNH GIÁ CHÍNH XÁC 100% VỚI ĐỐI THỦ`,
-    `Chạy lúc ${dateStr}. Chỉ hiển thị sản phẩm đối thủ KHỚP 100% (cùng thương hiệu, mã model & đặc điểm kỹ thuật/cấu tạo). ` +
+  title(ws, `${b.name.toUpperCase()} – SO SÁNH GIÁ VỚI ĐỐI THỦ`,
+    `Chạy lúc ${dateStr}. Hiển thị sản phẩm đối thủ Giống hệt & Tương đương (cùng chức năng/quy cách). ` +
     `Dòng đậm = SP của mình • Dòng "↳" = đối thủ • Chênh % đỏ = đối thủ rẻ hơn ≥ 5%. SP mình đắt hơn thị trường nhiều nhất xếp trên cùng.` +
     (outliers ? ` Đã bỏ ${outliers} cặp giá lệch bất thường.` : ''), 8, b.color);
   headerRow(ws, 4, 1, [['Sản phẩm của mình / Đối thủ', 58], ['Giá', 14], ['Chênh lệch', 14], ['Chênh %', 10], ['Mức ghép', 12], ['Vị thế / Lý do ghép', 42], ['Đang KM', 9], ['Link', 7]], b.color);

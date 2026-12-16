@@ -179,7 +179,10 @@ export function extractTechSpecs(n) {
     material: new Set(),   // dong, nhua, inox, nhom
     structure: new Set(),  // loc_dia, loc_mang, mat_bich, bu_ap, wifi, bluetooth, 4g, lora
     length: new Set(),     // 20m, 30m, 100m...
-    color: new Set()       // màu họng béc phân biệt lưu lượng (đen, tím, xanh, đỏ, vàng, cam, nâu, trắng)
+    color: new Set(),      // màu họng béc phân biệt lưu lượng (đen, tím, xanh, đỏ, vàng, cam, nâu, trắng)
+    nozzle: null,          // 'aux' (có họng phụ / hỏa tiễn / 3-4 họng) | '2h' (bản chuẩn 2 họng)
+    radius: null,          // bán kính phun tối đa (mét) của súng tưới bán kính lớn
+    isCannon: false        // súng tưới / béc phun mưa bán kính lớn
   };
 
   for (const m of n.matchAll(/\b(\d{1,2})\s?(?:tram|kenh|cong|zone|station)\b/g)) specs.zones.add(`${m[1]}z`);
@@ -235,6 +238,13 @@ function trigrams(s) {
 export function prepare(p) {
   if (p._n && p._tech) return p;
   const n = normalizeName(p.name);
+  const full = p.desc ? normalizeName(`${p.name} ${p.desc}`) : n;
+  const tech = extractTechSpecs(n);
+  if (/\b(?:hong phu|hong hoa tien|hoa tien|3 hong|4 hong|4 tia)\b/.test(full)) tech.nozzle = 'aux';
+  else if (/\b(?:2 hong|2 tia)\b/.test(full)) tech.nozzle = '2h';
+  const radMatches = [...full.matchAll(/\b(?:ban kinh|tam phun|phun xa|xa)(?:\s+tuoi|\s+phun)?(?:\s+lon)?[^0-9]{0,30}(?:\d+(?:\.\d+)?\s*(?:-|den|toi)\s*)?(\d{2})\s*(?:m|met)\b/g)];
+  if (radMatches.length) tech.radius = Math.max(...radMatches.map((m) => Number(m[1])));
+  tech.isCannon = /\bsung tuoi\b/.test(n) || (tech.radius >= 20 && /\b(?:bec|sung|hong|tia)\b/.test(n));
   return {
     ...p,
     _n: n,
@@ -242,7 +252,7 @@ export function prepare(p) {
     _brand: detectBrand(p.name) || detectBrand(p.brand || ''),
     _models: extractModels(n, p.name),
     _sizes: extractSizes(n),
-    _tech: extractTechSpecs(n),
+    _tech: tech,
     _tri: trigrams(n)
   };
 }
@@ -258,6 +268,14 @@ export function similarity(a, b) {
   let s = hasModels ? 0.45 * jaccard(a._models, b._models) + 0.4 * dice(a._tri, b._tri) : 0.85 * dice(a._tri, b._tri);
   if (a._brand && a._brand === b._brand) s += 0.15;
   if (a._sizes.size && b._sizes.size) s += inter(a._sizes, b._sizes) ? 0.1 : -0.15;
+  const na = a._tech?.nozzle;
+  const nb = b._tech?.nozzle;
+  if (na && nb) s += na === nb ? 0.18 : -0.2;
+  if (a._tech?.isCannon && b._tech?.isCannon && a._tech.radius && b._tech.radius) {
+    const diff = Math.abs(a._tech.radius - b._tech.radius);
+    if (diff <= 5) s += 0.22;
+    else if (diff > 12) s -= 0.2;
+  }
   return Math.max(0, Math.min(1, s));
 }
 
