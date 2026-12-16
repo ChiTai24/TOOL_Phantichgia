@@ -6,5 +6,4 @@ out/
 data/runs.json
 data/match-cache.json
 data/last-prices.json
-data/own-images/
 *.tmp
