@@ -304,4 +304,85 @@ $('logoutBtn').addEventListener('click', async () => {
   showLogin();
 });
 
+// ---------- Sổ tay hướng dẫn 3D mở ngang ----------
+const GUIDE_PAGES = [
+  {
+    speech: 'Khi cần lấy giá mới từ 21 web đối thủ, bấm nút xanh "Chạy so giá". Còn muốn ghép lại dữ liệu vừa quét cho lẹ thì bấm "Ghép lại nhanh" nhé!',
+    title: '01. Quét giá & Ghép sản phẩm',
+    items: [
+      ['Chạy so giá (nút xanh):', 'Tự động quét giá mới nhất, khuyến mãi và mô tả từ toàn bộ web đối thủ đang bật, sau đó AI đối chiếu và xuất Excel.'],
+      ['Ghép lại nhanh:', 'Dùng lại dữ liệu vừa quét gần nhất (không quét lại web), chỉ chạy đối chiếu & xuất Excel mới trong ~20 giây.'],
+      ['Theo dõi trực tiếp:', 'Hệ thống tự chuyển sang tab Tiến độ quét để bạn xem % hoàn thành và số SP có giá của từng website.']
+    ]
+  },
+  {
+    speech: 'File Excel xuất ra có 4 tab rõ ràng. Bạn xem cột Chênh % màu đỏ để phát hiện ngay món nào đối thủ đang bán rẻ hơn mình ≥ 5%!',
+    title: '02. Cách đọc báo cáo Excel 4 tab',
+    items: [
+      ['Tab Tong_Quan:', 'Tóm tắt KPI Việt An Nông vs IGreen, bảng xếp hạng từng đối thủ rẻ/đắt hơn mình và tình trạng quét web.'],
+      ['Tab Viet_An_Nong & IGreen:', 'Dòng đậm là SP của mình, dòng "↳" là đối thủ. Mức "Giống hệt" = cùng hãng & model; "Tương đương" = cùng chức năng/quy cách.'],
+      ['Tab Bien_Dong_Gia:', 'Tự động liệt kê những sản phẩm đối thủ vừa tăng/giảm giá so với lần quét trước đó.']
+    ]
+  },
+  {
+    speech: 'Bạn có thể tự thêm link website đối thủ mới hoặc xóa bớt lịch sử chạy cũ ngay trên giao diện mà không cần sửa code!',
+    title: '03. Quản lý Web đối thủ & Lịch sử',
+    items: [
+      ['Tab Web đối thủ:', 'Nhập tên + URL web mới để thêm đối thủ, hoặc bật/tắt công tắc từng web bất kỳ lúc nào.'],
+      ['Nhóm Ưu tiên / Theo dõi:', 'Phân nhóm đối thủ để dễ thống kê và so sánh riêng trong bảng Tổng quan của file Excel.'],
+      ['Tab Lịch sử chạy:', 'Tải lại báo cáo Excel của các lần trước hoặc bấm Xóa từng bản / Xóa tất cả cho gọn dung lượng.']
+    ]
+  },
+  {
+    speech: 'Lịch chạy tự động được đặt vào Thứ 2 hàng tuần lúc 08:17. Mọi đồng nghiệp dùng email công ty đều đăng nhập vào tải file được!',
+    title: '04. Lịch tự động & Bảo mật nội bộ',
+    items: [
+      ['Chạy định kỳ tự động:', 'Hệ thống tự quét vào Thứ 2 lúc 08:17 (giờ VN) mà không cần ai mở máy bấm tay.'],
+      ['Phân quyền Google:', 'Chỉ tài khoản thuộc @vietannong.vn, @igreendecor.vn hoặc email được cấp phép mới đăng nhập được.'],
+      ['Tự nhận biết đổi tên:', 'Khi đối thủ đổi giá hay đổi tên sản phẩm trên web, tool tự cập nhật giá mới và chấm lại cặp sản phẩm đó.']
+    ]
+  }
+];
+
+let gbIndex = 0;
+function renderGuidePage(idx) {
+  gbIndex = (idx + GUIDE_PAGES.length) % GUIDE_PAGES.length;
+  const page = GUIDE_PAGES[gbIndex];
+  const speech = $('gbSpeech');
+  const content = $('gbContent');
+  const pager = $('gbPager');
+  if (!content) return;
+  if (speech) speech.textContent = page.speech;
+  if (pager) pager.textContent = `Trang ${gbIndex + 1} / ${GUIDE_PAGES.length}`;
+  document.querySelectorAll('#gbToc .gb-toc-item').forEach((b) => {
+    b.classList.toggle('active', Number(b.dataset.page) === gbIndex);
+  });
+  content.innerHTML = '';
+  content.style.animation = 'none';
+  void content.offsetWidth;
+  content.style.animation = '';
+  content.appendChild(el('h3', page.title));
+  const ul = el('ul', null, 'gb-steps');
+  page.items.forEach(([lead, desc], i) => {
+    const li = el('li');
+    li.appendChild(el('span', String(i + 1), 'gb-step-num'));
+    const txt = el('div');
+    txt.appendChild(el('b', lead + ' '));
+    txt.appendChild(document.createTextNode(desc));
+    li.appendChild(txt);
+    ul.appendChild(li);
+  });
+  content.appendChild(ul);
+}
+
+if ($('gbToc')) {
+  $('gbToc').addEventListener('click', (e) => {
+    const btn = e.target.closest('.gb-toc-item');
+    if (btn) renderGuidePage(Number(btn.dataset.page));
+  });
+  $('gbPrev')?.addEventListener('click', () => renderGuidePage(gbIndex - 1));
+  $('gbNext')?.addEventListener('click', () => renderGuidePage(gbIndex + 1));
+  renderGuidePage(0);
+}
+
 init();

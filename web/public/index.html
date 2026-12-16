@@ -218,6 +218,79 @@
         </div>
       </section>
 
+      <!-- Sổ tay hướng dẫn 3D mở ngang + Nhân vật trợ lý mini (CSS 3D + SVG siêu nhẹ) -->
+      <section id="guideBookSection" class="guidebook-wrap" data-view-panel="overview">
+        <div class="gb-stage">
+          <div class="gb-book" id="gbBook">
+            <div class="gb-spine" aria-hidden="true"></div>
+
+            <!-- Trang trái: Nhân vật trợ lý mini + Bong bóng thoại + Mục lục -->
+            <div class="gb-page gb-left">
+              <div class="gb-header-pill">SỔ TAY HƯỚNG DẪN · 3D</div>
+              <div class="gb-mascot-box">
+                <div class="gb-character" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" width="96" height="96">
+                    <defs>
+                      <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#4ade80"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                      </linearGradient>
+                      <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#166534"/>
+                        <stop offset="100%" stop-color="#052e16"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Mầm xanh trên đầu -->
+                    <path d="M60 22 C60 10, 74 8, 76 18 C70 22, 64 23, 60 22 Z" fill="url(#gLeaf)"/>
+                    <path d="M60 22 C60 12, 46 10, 44 20 C50 23, 56 23, 60 22 Z" fill="#22c55e"/>
+                    <!-- Thân & áo -->
+                    <path d="M28 106 C28 80, 40 72, 60 72 C80 72, 92 80, 92 106 Z" fill="url(#gBody)"/>
+                    <path d="M48 73 L60 88 L72 73" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Đầu -->
+                    <circle cx="60" cy="48" r="24" fill="#fef3c7" stroke="#14532d" stroke-width="2.5"/>
+                    <!-- Tóc / mũ kỹ sư -->
+                    <path d="M35 44 C36 26, 84 26, 85 44 C76 37, 44 37, 35 44 Z" fill="#15803d"/>
+                    <!-- Mắt chớp -->
+                    <g class="gb-eyes">
+                      <circle cx="51" cy="49" r="3" fill="#14532d"/>
+                      <circle cx="69" cy="49" r="3" fill="#14532d"/>
+                      <circle cx="52" cy="48" r="1" fill="#fff"/>
+                      <circle cx="70" cy="48" r="1" fill="#fff"/>
+                    </g>
+                    <!-- Má hồng & miệng cười -->
+                    <circle cx="44" cy="54" r="3.2" fill="#fca5a5" opacity="0.65"/>
+                    <circle cx="76" cy="54" r="3.2" fill="#fca5a5" opacity="0.65"/>
+                    <path d="M53 57 Q60 63 67 57" fill="none" stroke="#14532d" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="gb-shadow"></div>
+                </div>
+                <div class="gb-bubble">
+                  <span class="gb-speaker">Trợ lý PriceBot</span>
+                  <p id="gbSpeech">Chào bạn! Chọn từng trang bên dưới để nắm trọn cách vận hành tool trong 1 phút nhé.</p>
+                </div>
+              </div>
+
+              <div class="gb-toc" id="gbToc">
+                <button type="button" class="gb-toc-item active" data-page="0"><span>01</span> Quét giá &amp; Ghép nhanh</button>
+                <button type="button" class="gb-toc-item" data-page="1"><span>02</span> Đọc báo cáo Excel 4 tab</button>
+                <button type="button" class="gb-toc-item" data-page="2"><span>03</span> Quản lý Web đối thủ &amp; Lịch sử</button>
+                <button type="button" class="gb-toc-item" data-page="3"><span>04</span> Lịch tự động &amp; Lưu ý quan trọng</button>
+              </div>
+            </div>
+
+            <!-- Trang phải: Nội dung chi tiết + Nút lật trang -->
+            <div class="gb-page gb-right">
+              <div class="gb-page-body" id="gbContent"></div>
+              <div class="gb-footer">
+                <button type="button" class="btn btn-outline btn-sm" id="gbPrev">← Trang trước</button>
+                <span class="gb-pager" id="gbPager">Trang 1 / 4</span>
+                <button type="button" class="btn btn-primary btn-sm" id="gbNext">Trang sau →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Tiến độ trực tiếp -->
       <div data-view-panel="progress" hidden>
         <section id="progressEmpty" class="card empty-card">
