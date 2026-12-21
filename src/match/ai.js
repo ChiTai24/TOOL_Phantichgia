@@ -77,8 +77,9 @@ async function fetchImagePart(url, localId = null) {
     if (!res.ok) return null;
     const type = (res.headers.get('content-type') || 'image/jpeg').split(';')[0].trim();
     if (!type.startsWith('image/')) return null;
+    const maxImgBytes = process.env.RENDER ? 800000 : 1500000;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > 1500000) return null; // bỏ ảnh quá nặng > 1.5MB
+    if (buf.length > maxImgBytes) return null; // bỏ ảnh quá nặng để tránh tràn RAM trên Render 512MB
     return { inlineData: { mimeType: type, data: buf.toString('base64') } };
   } catch {
     return null;

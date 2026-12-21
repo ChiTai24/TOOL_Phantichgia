@@ -57,7 +57,7 @@ export async function matchAll({ own, competitors, siteSegment, ownSegment, cach
     perSite = 3,          // tối đa ứng viên mỗi đối thủ cho 1 SP (giữ đủ các phiên bản cùng họ)
     maxCands = 15,        // tối đa ứng viên gửi AI cho 1 SP
     maxAiCalls = 400,     // trần số lần gọi AI mỗi lần chạy (kiểm soát chi phí)
-    aiConcurrency = 3,
+    aiConcurrency = process.env.RENDER ? 1 : 3, // trên Render Free (512MB RAM) chạy 1 luồng AI để không tràn bộ nhớ
     onAiProgress = () => {} // (đã xong, tổng) – để web hiện tiến độ
   } = opts;
   let aiDone = 0;
